@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Read(//usr/**)",
+      "Read(//c/Program Files/**)"
+    ]
+  }
+}

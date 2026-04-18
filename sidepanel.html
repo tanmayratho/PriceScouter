@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PriceScout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="ps-header">
+    <div class="ps-logo">
+      <span class="ps-logo-icon">🔍</span>
+      <span class="ps-logo-text">Price<span class="ps-logo-accent">Scout</span></span>
+    </div>
+    <button class="ps-settings-btn" id="settingsBtn" title="Settings">⚙️</button>
+  </header>
+
+  <!-- Product query bar -->
+  <div class="ps-query-bar" id="queryBar">
+    <span class="ps-query-label">Searching for</span>
+    <span class="ps-query-text" id="queryText">—</span>
+  </div>
+
+  <!-- Status bar -->
+  <div class="ps-status-bar" id="statusBar">
+    <span class="ps-status-dot" id="statusDot"></span>
+    <span class="ps-status-text" id="statusText">Ready to scout</span>
+  </div>
+
+  <!-- No API key warning -->
+  <div class="ps-warning" id="noKeyWarning" style="display:none;">
+    <div class="ps-warning-icon">⚠️</div>
+    <p>Add your Gemini API key to start scouting.</p>
+    <button class="ps-btn-primary" id="goToSettingsBtn">Open Settings</button>
+  </div>
+
+  <!-- Error card -->
+  <div class="ps-error-card" id="errorCard" style="display:none;">
+    <div class="ps-error-icon">❌</div>
+    <p id="errorMessage">Something went wrong.</p>
+    <button class="ps-btn-ghost" id="retryBtn">Retry</button>
+  </div>
+
+  <!-- Result cards -->
+  <main class="ps-cards" id="resultCards" style="display:none;">
+    <!-- Prices Card -->
+    <section class="ps-card" id="pricesCard">
+      <div class="ps-card-header">
+        <span class="ps-card-icon">💰</span>
+        <span class="ps-card-title">Prices</span>
+        <span class="ps-card-badge" id="pricesBadge"></span>
+      </div>
+      <div class="ps-card-body" id="pricesBody">
+        <div class="ps-skeleton"></div>
+        <div class="ps-skeleton ps-skeleton-sm"></div>
+        <div class="ps-skeleton ps-skeleton-sm"></div>
+      </div>
+    </section>
+
+    <!-- Reviews Card -->
+    <section class="ps-card" id="reviewsCard">
+      <div class="ps-card-header">
+        <span class="ps-card-icon">⭐</span>
+        <span class="ps-card-title">Reviews</span>
+        <span class="ps-card-badge" id="reviewsBadge"></span>
+      </div>
+      <div class="ps-card-body" id="reviewsBody">
+        <div class="ps-skeleton"></div>
+        <div class="ps-skeleton ps-skeleton-sm"></div>
+        <div class="ps-skeleton ps-skeleton-sm"></div>
+      </div>
+    </section>
+
+    <!-- Best Deal Card -->
+    <section class="ps-card ps-card-deal" id="dealCard">
+      <div class="ps-card-header">
+        <span class="ps-card-icon">🏆</span>
+        <span class="ps-card-title">Best Deal</span>
+      </div>
+      <div class="ps-card-body" id="dealBody">
+        <div class="ps-skeleton"></div>
+        <div class="ps-skeleton ps-skeleton-sm"></div>
+      </div>
+    </section>
+
+    <!-- AI Summary Card -->
+    <section class="ps-card" id="summaryCard">
+      <div class="ps-card-header">
+        <span class="ps-card-icon">🤖</span>
+        <span class="ps-card-title">AI Verdict</span>
+      </div>
+      <div class="ps-card-body" id="summaryBody">
+        <div class="ps-skeleton"></div>
+        <div class="ps-skeleton"></div>
+        <div class="ps-skeleton ps-skeleton-sm"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Search again footer -->
+  <footer class="ps-footer" id="psFooter">
+    <form class="ps-search-form" id="searchForm">
+      <input
+        type="text"
+        class="ps-search-input"
+        id="searchInput"
+        placeholder="Search another product..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" class="ps-search-btn">→</button>
+    </form>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

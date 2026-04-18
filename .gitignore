@@ -1,0 +1,21 @@
+# Node
+node_modules/
+package-lock.json
+
+# Build artifacts
+*.zip
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets — never commit API keys
+.env
+secrets.*
