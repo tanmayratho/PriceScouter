@@ -2,31 +2,34 @@
   "manifest_version": 3,
   "name": "PriceScout",
   "version": "1.0.0",
-  "description": "AI-powered product research via text selection. Powered by Gemini Flash 2.0.",
+  "description": "AI-powered product research via text selection. Powered by Gemini 3 Flash.",
   "permissions": [
     "storage",
     "sidePanel",
-    "activeTab",
-    "scripting"
+    "activeTab"
   ],
   "host_permissions": [
     "https://generativelanguage.googleapis.com/*"
   ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src https://generativelanguage.googleapis.com; font-src https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; img-src 'self'"
+  },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "js/background.js",
+    "type": "module"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "css": ["content.css"]
+      "js": ["js/content.js"],
+      "css": ["css/content.css"]
     }
   ],
   "side_panel": {
-    "default_path": "sidepanel.html"
+    "default_path": "html/sidepanel.html"
   },
   "options_ui": {
-    "page": "options.html",
+    "page": "html/options.html",
     "open_in_tab": true
   },
   "icons": {

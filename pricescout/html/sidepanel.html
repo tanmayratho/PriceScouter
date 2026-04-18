@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="sidepanel.css" />
+  <link rel="stylesheet" href="../css/sidepanel.css" />
 </head>
 <body>
   <!-- Header -->
@@ -32,21 +32,35 @@
   </div>
 
   <!-- No API key warning -->
-  <div class="ps-warning" id="noKeyWarning" style="display:none;">
+  <div class="ps-warning ps-hidden" id="noKeyWarning">
     <div class="ps-warning-icon">⚠️</div>
     <p>Add your Gemini API key to start scouting.</p>
     <button class="ps-btn-primary" id="goToSettingsBtn">Open Settings</button>
   </div>
 
   <!-- Error card -->
-  <div class="ps-error-card" id="errorCard" style="display:none;">
+  <div class="ps-error-card ps-hidden" id="errorCard">
     <div class="ps-error-icon">❌</div>
     <p id="errorMessage">Something went wrong.</p>
     <button class="ps-btn-ghost" id="retryBtn">Retry</button>
   </div>
 
+  <!-- Not a product card -->
+  <div class="ps-info-card ps-hidden" id="notProductCard">
+    <div class="ps-info-icon">🤔</div>
+    <p id="notProductMsg">That doesn't look like a product name.</p>
+    <p class="ps-info-hint">Try selecting a specific product, brand, or model name — e.g. <em>"Sony WH-1000XM5"</em> or <em>"MacBook Pro M3"</em>.</p>
+  </div>
+
+  <!-- Needs clarification card -->
+  <div class="ps-info-card ps-hidden" id="clarifyCard">
+    <div class="ps-info-icon">🔎</div>
+    <p id="clarifyMsg">Did you mean one of these?</p>
+    <div class="ps-suggestions" id="suggestionsContainer"></div>
+  </div>
+
   <!-- Result cards -->
-  <main class="ps-cards" id="resultCards" style="display:none;">
+  <main class="ps-cards ps-hidden" id="resultCards">
     <!-- Prices Card -->
     <section class="ps-card" id="pricesCard">
       <div class="ps-card-header">
@@ -116,6 +130,6 @@
     </form>
   </footer>
 
-  <script src="sidepanel.js"></script>
+  <script type="module" src="../js/sidepanel.js"></script>
 </body>
 </html>
